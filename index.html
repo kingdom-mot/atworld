@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atglobal Marketing Ltd</title>
+<meta name="claude:search" content="A minimalist five-page UK company website for a B2B marketing and trade firm linking British businesses with partners across Africa. Pages cover home, about, services, careers and contact, with an animated globe and trade-route hero, line icons for each service, an enquiry form and a job application form. White pages, bright blue accents, thin dividing rules and scroll animations. A corporate brochure site.">
+<meta name="description" content="Atglobal Marketing Ltd connects UK businesses with trusted buyers, suppliers and partners across Africa through B2B marketing, trade and advisory services.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.hero .act{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:32px 0}.stats div+div{padding-left:clamp(16px,3vw,40px);border-left:1px solid var(--line)}
+.stats b{display:block;font:500 clamp(28px,3.4vw,40px)/1.1 "Inter Tight",sans-serif;color:var(--head);letter-spacing:-.02em}
+.stats span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:48px}
+.two p{color:var(--mute);margin-top:12px}
+.quote{font:500 clamp(24px,2.8vw,34px)/1.3 "Inter Tight",sans-serif;color:var(--head);letter-spacing:-.015em;max-width:30ch}
+.quote b{color:var(--navy);font-weight:500}
+.quote+p{margin-top:20px;color:var(--mute);font-size:15px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body data-page="index.html">
+<header class="hd" id="hd"></header>
+<main>
+
+<section class="hero">
+  <svg class="bg" viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Illustration of a globe with a trade route from Croydon in the UK to Africa"><defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#cfe1ff"/><stop offset="1" stop-color="#cfe1ff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b80ff"/><stop offset="1" stop-color="#0050c8"/></linearGradient>
+      <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#c9d9f5"/></pattern>
+      <clipPath id="gc"><circle cx="290" cy="250" r="160"/></clipPath>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#00307a" flood-opacity=".14"/></filter>
+    </defs><rect width="1440" height="640" fill="url(#dots)" opacity=".55"/><g transform="translate(840 70)">
+    
+    
+    <circle cx="290" cy="250" r="230" fill="url(#glow)"/>
+    <!-- globe -->
+    <circle cx="290" cy="250" r="160" fill="url(#gl)"/>
+    <g clip-path="url(#gc)" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.3">
+      <ellipse cx="290" cy="250" rx="160" ry="56"/><ellipse cx="290" cy="250" rx="160" ry="112"/>
+      <line x1="130" y1="250" x2="450" y2="250"/>
+      <ellipse cx="290" cy="250" rx="40" ry="160"><animate attributeName="rx" values="0;160;0" dur="12s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="290" cy="250" rx="100" ry="160"><animate attributeName="rx" values="80;160;0;80" dur="12s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="290" cy="250" rx="140" ry="160"><animate attributeName="rx" values="160;0;160" dur="12s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <!-- simplified landmasses -->
+    <g fill="#fff" fill-opacity=".9">
+      <path d="M268 118c10-6 22-4 26 4 3 7-4 12-11 12-6 0-9 5-16 3-7-3-6-14 1-19z"/>
+      <path d="M248 176c22-10 54-8 74 2 14 7 20 20 18 34-2 12 8 20 14 30 8 14 2 32-12 44-12 10-16 26-26 40-8 11-22 12-28 0-6-14-4-30-12-42-6-9-18-12-24-22-8-14-14-30-14-46 0-16 2-34 10-40z"/>
+    </g>
+    <!-- route -->
+    <path id="route" d="M276 124 C 200 150, 196 214, 266 222" fill="none" stroke="#ffb020" stroke-width="2.5" class="dash"/>
+    <circle cx="276" cy="124" r="6" fill="#ffb020"/><circle cx="276" cy="124" r="6" fill="#ffb020" class="pulse"/>
+    <circle cx="266" cy="222" r="6" fill="#ffb020"/><circle cx="266" cy="222" r="6" fill="#ffb020" class="pulse" style="animation-delay:1.2s"/>
+    <g><path d="M-9 -7 L11 0 L-9 7 L-5 0 Z" fill="#fff"/><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></g>
+
+    <!-- floating cards -->
+    <g class="fl lc" filter="url(#sh)">
+      <rect x="30" y="64" width="190" height="62" rx="14" fill="#fff"/>
+      <circle cx="60" cy="95" r="15" fill="#e8f1ff"/><path d="M60 87a6 6 0 0 1 6 6c0 5-6 10-6 10s-6-5-6-10a6 6 0 0 1 6-6z" fill="none" stroke="#0067ff" stroke-width="1.8"/>
+      <text x="84" y="91" font-size="13" font-weight="600" fill="#1a2540">Croydon, UK</text><text x="84" y="109" font-size="12" fill="#5f6672">UK office</text>
+    </g>
+    <g class="fl b rc" filter="url(#sh)">
+      <rect x="360" y="52" width="176" height="62" rx="14" fill="#fff"/>
+      <circle cx="390" cy="83" r="15" fill="#0067ff"/><path d="M383 83l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="414" y="79" font-size="13" font-weight="600" fill="#1a2540">Partner verified</text><text x="414" y="97" font-size="12" fill="#5f6672">Due diligence passed</text>
+    </g>
+    <g class="fl c rc" filter="url(#sh)">
+      <rect x="330" y="384" width="206" height="72" rx="14" fill="#fff"/>
+      <circle cx="360" cy="412" r="15" fill="#e8f1ff"/><path d="M352 416h16l-3 5h-10zM355 416v-8h10v8M358 408v-3h4v3" fill="none" stroke="#0067ff" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="384" y="408" font-size="13" font-weight="600" fill="#1a2540">Shipment in transit</text><text x="384" y="425" font-size="12" fill="#5f6672">Inbound to Felixstowe</text>
+      <rect x="346" y="438" width="174" height="5" rx="2.5" fill="#e8f1ff"/><rect x="346" y="438" width="174" height="5" rx="2.5" fill="#0067ff" class="bar"/>
+    </g>
+    <g class="fl lc" filter="url(#sh)" style="animation-delay:-3s">
+      <rect x="24" y="358" width="180" height="62" rx="14" fill="#fff"/>
+      <circle cx="54" cy="389" r="15" fill="#e8f1ff"/><path d="M54 381a6 6 0 0 1 6 6c0 5-6 10-6 10s-6-5-6-10a6 6 0 0 1 6-6z" fill="none" stroke="#0067ff" stroke-width="1.8"/>
+      <text x="78" y="385" font-size="13" font-weight="600" fill="#1a2540">Across Africa</text><text x="78" y="403" font-size="12" fill="#5f6672">Partner network</text>
+    </g>
+  </g></svg>
+  <div class="fade" aria-hidden="true"></div>
+  <div class="w">
+  <div class="htxt">
+    <h1 class="rv">Connecting UK businesses with trusted partners across Africa.</h1>
+    <p class="lede rv d1">Atglobal Marketing Ltd is the UK office of the Atglobal group. We help British companies find buyers, suppliers and partners in African markets, and help African businesses trade with confidence in the UK.</p>
+    <div class="act rv d2"><a class="btn" href="contact.html">Book a consultation</a><a class="link" href="services.html">View our services <i data-lucide="arrow-right"></i></a></div>
+  </div>
+
+</div></section>
+
+<div class="w"><div class="stats rv">
+  <div><b data-count="100" data-suffix="+">100+</b><span>Projects completed</span></div>
+  <div><b data-count="6">6</b><span>Sectors served</span></div>
+  <div><b>UK &amp; Africa</b><span>Markets we connect</span></div>
+</div></div>
+
+<section class="sec"><div class="w">
+  <div class="split rv">
+    <h2>What we do</h2>
+    <p class="lede" style="margin-top:0">Six areas of expertise, one aim: to put you in front of the right people and help you close the deal.</p>
+  </div>
+  <div class="cards">
+    <article class="card rv"><span class="ico lg"><i data-lucide="megaphone"></i></span><h3>B2B marketing &amp; lead generation</h3><p>We plan and run targeted B2B campaigns that put your business in front of the decision-makers who matter. From LinkedIn and account-based marketing to marketplace listings, every campaign is built around clear targets and measured against them.</p><p class="more"><a class="link" href="services.html#marketing">Learn more <i data-lucide="arrow-right"></i></a></p></article>
+    <article class="card rv d1"><span class="ico lg"><i data-lucide="fuel"></i></span><h3>Energy and oil &amp; gas</h3><p>We support energy businesses with procurement, distribution and specialist consultancy. Our network links UK suppliers, contractors and service companies with energy projects across Africa, helping both sides find reliable partners faster.</p><p class="more"><a class="link" href="services.html#energy">Learn more <i data-lucide="arrow-right"></i></a></p></article>
+    <article class="card rv d2"><span class="ico lg"><i data-lucide="container"></i></span><h3>Commodity trading &amp; sourcing</h3><p>We trade raw materials and finished goods on behalf of our clients, managing sourcing, inspection and documentation from start to finish. Every supplier is checked before we trade, giving UK buyers the transparency they expect.</p><p class="more"><a class="link" href="services.html#commodities">Learn more <i data-lucide="arrow-right"></i></a></p></article>
+    <article class="card rv"><span class="ico lg"><i data-lucide="wheat"></i></span><h3>Agri-food &amp; agro-allied products</h3><p>We source, distribute and market high-quality African agricultural produce for UK importers, processors and retailers. We work with vetted growers and processors to deliver traceable supply that meets UK food and plant health standards.</p><p class="more"><a class="link" href="services.html#agri">Learn more <i data-lucide="arrow-right"></i></a></p></article>
+    <article class="card rv d1"><span class="ico lg"><i data-lucide="briefcase"></i></span><h3>Business consultancy</h3><p>We give practical, commercially focused advice to businesses expanding into new markets. Whether you are a UK firm entering Africa or an African business setting up in the UK, we help you plan, find partners and grow with less risk.</p><p class="more"><a class="link" href="services.html#consultancy">Learn more <i data-lucide="arrow-right"></i></a></p></article>
+    <article class="card rv d2"><span class="ico lg"><i data-lucide="drafting-compass"></i></span><h3>Engineering services</h3><p>We deliver engineering design and project management to recognised British and international standards. By drawing on trusted engineering partners in both regions, we help clients scope, deliver and assure projects on time and on budget.</p><p class="more"><a class="link" href="services.html#engineering">Learn more <i data-lucide="arrow-right"></i></a></p></article>
+  </div>
+</div></section>
+
+<section class="sec soft"><div class="w">
+  <h2 class="rv">Both sides of the trade corridor</h2>
+  <div class="two">
+    <div class="side rv">
+      <span class="ico lg"><i data-lucide="plane-takeoff"></i></span>
+      <h3>For UK businesses</h3>
+      <p>Reach new customers and suppliers across West, East and Southern Africa, with local knowledge and vetted introductions from a team on the ground.</p>
+      <ul><li><i data-lucide="check"></i>Market research and entry plans</li><li><i data-lucide="check"></i>Vetted distributors and partners</li><li><i data-lucide="check"></i>On-the-ground partner support</li></ul>
+    </div>
+    <div class="side rv d1">
+      <span class="ico lg"><i data-lucide="plane-landing"></i></span>
+      <h3>For African businesses</h3>
+      <p>Enter the UK market with a credible local partner, from finding buyers to meeting UK standards, documentation and compliance.</p>
+      <ul><li><i data-lucide="check"></i>Introductions to UK buyers</li><li><i data-lucide="check"></i>UK import and labelling requirements</li><li><i data-lucide="check"></i>A UK office in Croydon</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w rv">
+  <p class="label">Client result</p>
+  <p class="quote">A <b>40% rise</b> in international sales after we helped Decompass Ltd build their presence on Alibaba and Amazon.</p>
+  <p>Emmalex Boss, CEO, Decompass Ltd</p>
+</div></section>
+
+<section class="cta"><div class="w">
+  <h2>Ready to explore a new market?</h2>
+  <a class="btn" href="contact.html">Talk to our team</a>
+</div></section>
+
+</main>
+<footer class="ft" id="ft"></footer>
+<script src="assets/lucide.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

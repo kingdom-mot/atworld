@@ -1,22 +1,37 @@
 {
-  // shared header + footer
-  const page = document.body.dataset.page;
-  const links = [["index.html","Home"],["about.html","About us"],["services.html","Services"],["careers.html","Careers"],["contact.html","Contact us"]];
-  document.getElementById('hd').innerHTML = `<div class="w">
-    <a class="logo" href="index.html" aria-label="Atglobal Marketing Ltd, home"><img src="assets/logo.webp" alt="Atglobal Marketing Limited" width="138" height="40"></a>
-    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main">${links.map(([h,t])=>`<a href="${h}"${h===page?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
-  </div>`;
-  document.getElementById('ft').innerHTML = `<div class="w">
-    <div class="top">
-      <div><img src="assets/logo.webp" alt="Atglobal Marketing Limited" width="117" height="34"><p style="max-width:36ch">B2B marketing, trade and advisory services connecting UK businesses with partners across Africa.</p></div>
-      <div><h4>Company</h4><ul>${links.map(([h,t])=>`<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-      <div><h4>Get in touch</h4><ul><li>Suite 3.8, Easy Hub<br>Croydon CR0 5PE</li><li><a href="mailto:info@atglobals.co.uk">info@atglobals.co.uk</a></li><li>Monday to Friday, 9:00 to 17:30</li><li><a href="#">Privacy policy</a></li><li><a href="#">Cookie policy</a></li></ul></div>
-    </div>
-    <div class="legal"><p>Atglobal Marketing Ltd is registered in England and Wales. Company number to be confirmed.</p><p>© 2026 Atglobal Marketing Ltd.</p></div>
-  </div>`;
+  // always start at the top: on refresh, on back/forward, and when the browser restores a tab
+  const navType = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+  const toTop = () => window.scrollTo(0, 0);
+  if (navType === 'reload' || navType === 'back_forward' || !location.hash) {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    toTop(); addEventListener('load', toTop);
+  }
+  addEventListener('pageshow', e => { if (e.persisted) toTop(); });
+
   const menu = document.getElementById('menu'), nav = document.getElementById('nav');
   menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; });
+
+  // header shadow + scroll progress
+  const hd = document.getElementById('hd');
+  const bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.prepend(bar);
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    hd.classList.toggle('scrolled', y > 8);
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // hero entrance
+  const hero = document.querySelector('.hero');
+  if (hero) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('ready')));
+
+  // auto-stagger items that sit side by side in grids
+  for (const g of document.querySelectorAll('.cards,.g3,.team,.steps,.two,.rows,.perks')) {
+    [...g.children].forEach((el, i) => { if (!el.classList.contains('rv')) el.classList.add('rv'); el.style.transitionDelay = (i % 3) * 0.1 + 's'; });
+  }
 
   // icons
   try { if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.75 } }); } catch (e) {}
@@ -33,6 +48,7 @@
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
     for (const en of es) if (en.isIntersecting) {
       en.target.classList.add('in');
+      const t = en.target; setTimeout(() => { t.style.transitionDelay = '0s'; }, 1400);
       for (const c of en.target.querySelectorAll('[data-count]')) count(c);
       io.unobserve(en.target);
     }
